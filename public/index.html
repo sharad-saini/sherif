@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b14">
+    <meta name="description" content="A local-first personal assistant with offline notes, tasks, and calculator.">
+    <title>ORION — Personal assistant</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a id="brand-link" class="brand" href="/" aria-label="ORION home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span><strong class="assistant-name">ORION</strong><small>PERSONAL SYSTEM</small></span>
+        </a>
+        <div class="topbar-center">
+          <span class="eyebrow">LOCAL WORKSPACE</span>
+          <span class="topbar-divider"></span>
+          <span id="clock" class="clock">--:--</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="local-chip"><span class="status-dot"></span> LOCAL BY DEFAULT</span>
+          <a id="studio-open" class="studio-nav-link" href="/studio.html">STUDIO <span aria-hidden="true">↗</span></a>
+          <button id="settings-open" class="icon-button" type="button" aria-label="Open settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="conversation-panel" aria-labelledby="conversation-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LOCAL COMMAND BRIDGE <span class="heading-rule"></span></p>
+              <h1 id="conversation-title">Your local command surface<span class="heading-period">.</span></h1>
+              <p class="heading-subtitle">Offline commands, a local model, or optional Gemini chat—with the provider clearly in your control.</p>
+              <div class="presence-status" aria-label="ORION animated assistant presence">
+                <span class="presence-status-dot" aria-hidden="true"></span>
+                <span class="presence-status-caption">ANIMATED PRESENCE</span>
+                <strong id="assistant-state-label" aria-live="polite">IDLE</strong>
+                <button id="speech-stop" class="speech-stop" type="button" hidden>Stop voice</button>
+              </div>
+            </div>
+            <div id="assistant-presence" class="assistant-presence" data-state="idle" aria-hidden="true">
+              <span class="presence-orbit"></span>
+              <span class="presence-orbit presence-orbit-secondary"></span>
+              <span class="presence-core"></span>
+              <span class="presence-satellite"></span>
+              <span class="presence-waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="session-label"><span class="session-ring"></span><span>SESSION ONLY<br><b>Conversation isn't saved</b></span></div>
+          </div>
+
+          <section class="connection-strip" aria-label="Chat provider connection">
+            <div class="connection-copy">
+              <span class="connection-indicator" id="connection-indicator"></span>
+              <div><span class="eyebrow" id="provider-label">LOCAL MODEL</span><strong id="connection-label" aria-live="polite">Checking Ollama…</strong></div>
+            </div>
+            <div class="model-controls">
+              <label class="sr-only" for="chat-provider">Chat provider</label>
+              <select id="chat-provider">
+                <option value="local">Local Ollama</option>
+                <option value="gemini">Gemini · online</option>
+              </select>
+              <label class="sr-only" for="model-select">Installed Ollama model</label>
+              <select id="model-select" disabled aria-describedby="model-help"><option>Checking models…</option></select>
+              <label id="gemini-search-control" class="web-search-toggle" hidden>
+                <input id="gemini-web-search" type="checkbox">
+                <span>Use Google Search<small id="gemini-search-help">Optional grounding and citations · requires Gemini key</small></span>
+              </label>
+              <button id="refresh-models" class="text-button" type="button">REFRESH <span aria-hidden="true">↻</span></button>
+            </div>
+            <span id="model-help" class="sr-only">Choose a chat provider. Local Ollama is processed on this device. Gemini sends your prompt to Google when selected.</span>
+          </section>
+
+          <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-relevant="additions text">
+            <article class="message assistant-message welcome-message">
+              <div class="avatar-orion" aria-hidden="true">O</div>
+              <div class="message-body">
+                <div class="message-meta"><strong class="assistant-name">ORION</strong><span>LOCAL ASSISTANT</span><time>NOW</time></div>
+                <div class="message-bubble">
+                  <p>Your notes, tasks, and calculations work without a model or internet connection. Choose local Ollama or explicitly switch to Gemini for online chat.</p>
+                  <div class="suggestion-row" aria-label="Offline command examples">
+                    <button class="suggestion" type="button" data-command="help">Show commands <span>↗</span></button>
+                    <button class="suggestion" type="button" data-command="add task Plan the week">Add a task <span>↗</span></button>
+                    <button class="suggestion" type="button" data-command="calc (18 + 7) * 3">Try calculator <span>↗</span></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div id="live-notice" class="live-notice" role="status" aria-live="polite"></div>
+          <form id="composer" class="composer">
+            <label class="sr-only" for="message-input">Write a message or offline command</label>
+            <textarea id="message-input" rows="1" maxlength="4000" placeholder="Ask locally or try “add task …”" autocomplete="off"></textarea>
+            <div class="composer-footer">
+              <div class="composer-hints">
+                <button id="mic-button" class="mic-button" type="button" aria-label="Start speech input" title="Speech input is opt-in">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
+                  <span id="mic-label">SPEECH INPUT</span>
+                </button>
+                <span class="hint-divider"></span>
+                <span class="offline-hint"><span class="tiny-check">✓</span> Offline commands always ready</span>
+              </div>
+              <button id="send-button" class="send-button" type="submit"><span>SEND</span><span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+          <p id="composer-disclaimer" class="composer-disclaimer">Local chat stays on this device. Gemini is optional and sends your prompt to Google when selected. ORION does not take actions for you.</p>
+
+          <section class="screen-context" aria-labelledby="screen-context-title">
+            <div class="screen-heading">
+              <div>
+                <p class="eyebrow">OPT-IN · STILL FRAMES ONLY</p>
+                <h2 id="screen-context-title">Screen context</h2>
+                <p class="screen-intro">Share a window or screen for a private local preview. Nothing is sent while sharing alone.</p>
+              </div>
+              <span id="screen-active-badge" class="screen-active-badge" hidden><span></span> SHARING</span>
+            </div>
+            <div class="screen-layout">
+              <div class="screen-preview-wrap">
+                <video id="screen-preview" class="screen-preview" autoplay muted playsinline aria-label="Local preview of the shared screen" hidden></video>
+                <div id="screen-empty" class="screen-empty">
+                  <span class="screen-frame-mark" aria-hidden="true">▧</span>
+                  <span>Preview stays in this browser</span>
+                </div>
+                <span class="preview-caption">LOCAL PREVIEW</span>
+              </div>
+              <div class="screen-controls">
+                <p id="screen-status" class="screen-status" role="status" aria-live="polite">Screen sharing is off.</p>
+                <div class="screen-actions">
+                  <button id="screen-share" class="screen-button primary" type="button">Share screen</button>
+                  <button id="screen-stop" class="screen-button" type="button" disabled>Stop sharing</button>
+                  <button id="screen-analyze" class="screen-button analyze" type="button" disabled>Analyze current frame <span aria-hidden="true">↗</span></button>
+                </div>
+                <label class="screen-prompt-label" for="screen-prompt">What would you like help with? <span>OPTIONAL · 400 CHARACTERS MAX</span></label>
+                <textarea id="screen-prompt" class="screen-prompt" rows="2" maxlength="400" aria-describedby="screen-prompt-help" placeholder="Ask about something visible in the shared screen…"></textarea>
+                <p id="screen-prompt-help" class="screen-prompt-help">Your question and one still frame are sent only when you click Analyze.</p>
+                <p class="screen-privacy"><strong>Before sharing:</strong> hide private information. Sharing alone sends no frame. Only “Analyze current frame” sends one still and your optional question to the selected Ollama model on this device. Sent frames are not retained by ORION; Ollama’s processing or storage behavior depends on the model and setup.</p>
+                <p class="screen-support">Screen capture requires browser permission and a secure context (localhost is supported). Some mobile browsers do not support it.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <aside class="right-rail" aria-label="Your workspace">
+          <section class="rail-section items-section">
+            <div class="rail-heading">
+              <div><p class="eyebrow">YOUR LISTS</p><h2>Notes &amp; tasks</h2></div>
+              <span id="item-total" class="item-total">0</span>
+            </div>
+            <div class="list-tabs" role="tablist" aria-label="Show saved items">
+              <button id="tab-tasks" class="list-tab active" role="tab" aria-selected="true" aria-controls="items-panel" type="button" data-filter="task">TASKS <span id="task-count">0</span></button>
+              <button id="tab-notes" class="list-tab" role="tab" aria-selected="false" aria-controls="items-panel" type="button" data-filter="note">NOTES <span id="note-count">0</span></button>
+            </div>
+            <p id="stored-data-warning" class="storage-warning" role="alert" hidden>Saved data could not be read, so it has not been changed. Saving is paused to protect it. Use “Clear local data” to remove it and resume saving.</p>
+            <div id="items-panel" role="tabpanel" aria-labelledby="tab-tasks">
+              <ul id="item-list" class="item-list"></ul>
+              <p id="empty-list" class="empty-list">Nothing here yet.<br><span>Try “add task …” or “add note …”</span></p>
+            </div>
+            <div class="list-foot"><span><span class="saved-dot"></span> <span id="saved-label">SAVED ON THIS DEVICE</span></span><span id="save-state">LOCAL STORAGE</span></div>
+          </section>
+
+          <section class="rail-section model-note">
+            <div class="rail-heading">
+              <div><p class="eyebrow">SCOPE CHECK</p><h2>Use your judgment</h2></div>
+              <span class="scope-mark" aria-hidden="true">◎</span>
+            </div>
+            <p>Model replies can be inaccurate or unsourced; check important details. ORION has no shell access, browser control, or external accounts. It cannot email, call, trade, or manage devices.</p>
+            <button id="safety-open" class="safety-link" type="button">Read local data &amp; safety <span aria-hidden="true">↗</span></button>
+          </section>
+
+          <section class="rail-section session-controls">
+            <div class="rail-heading"><div><p class="eyebrow">CONTROL</p><h2>At your pace</h2></div></div>
+            <button id="pause-button" class="control-row" type="button"><span class="control-icon pause-icon">Ⅱ</span><span id="pause-label">Pause assistant</span><span class="control-chevron" aria-hidden="true">→</span></button>
+            <button id="clear-button" class="control-row danger-row" type="button"><span class="control-icon clear-icon">×</span><span>Clear local data</span><span class="control-chevron" aria-hidden="true">→</span></button>
+            <p class="control-caption">Clearing removes notes, tasks, and preferences from this browser.</p>
+          </section>
+          <footer class="rail-footer"><span>ORION / 01</span><span>LOCAL-FIRST · NO AUTOPILOT</span></footer>
+        </aside>
+      </main>
+    </div>
+
+    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+      <form id="settings-form" method="dialog">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">PERSONALIZE</p><h2 id="settings-title">Your assistant</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Close settings">×</button>
+        </div>
+        <label class="field-label" for="assistant-name">Assistant name</label>
+        <input id="assistant-name" name="assistantName" maxlength="28" required>
+        <label class="field-label" for="assistant-language">Reply language</label>
+        <select id="assistant-language" name="language">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="ar">العربية</option>
+        </select>
+        <div class="speech-output-option">
+          <input id="speech-output" name="speechOutput" type="checkbox" aria-describedby="speech-output-help">
+          <label for="speech-output">
+            <strong>Speak assistant replies</strong>
+            <span>Off by default. Uses this browser’s speech synthesis for ORION’s actual replies only.</span>
+          </label>
+        </div>
+        <p id="speech-output-help" class="speech-output-help">Voice, processing, and offline behavior depend on your browser and operating system. ORION cannot guarantee speech is processed offline. Use Stop voice to cancel current speech immediately.</p>
+        <p class="dialog-note">The name appears in this interface. The language preference is used for local-model replies; offline command words remain in English.</p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancel</button><button class="primary-button" type="submit">Save preferences</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="safety-dialog" class="settings-dialog safety-dialog" aria-labelledby="safety-title">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">WHAT STAYS HERE</p><h2 id="safety-title">A clear boundary.</h2></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close safety details">×</button>
+      </div>
+      <ul class="safety-points">
+        <li><strong>Notes, tasks &amp; preferences</strong><span>Stored in this browser’s local storage. They are not encrypted or authenticated; other users of this Windows account may be able to access them.</span></li>
+        <li><strong>Local model chat</strong><span>Sent to Ollama at 127.0.0.1:11434 on this computer.</span></li>
+        <li><strong>Optional Gemini chat</strong><span>Only used after you select Gemini. The typed prompt and reply language are sent to Google; Google Search grounding is a separate opt-in. The Gemini key stays in the local server environment. Requests are not saved by ORION.</span></li>
+        <li><strong>Microphone</strong><span>Only activated when you press the microphone button. Browser speech recognition may rely on a browser-provided service; review recognized text before sending.</span></li>
+        <li><strong>Optional speech output</strong><span>Off by default. When enabled, only ORION’s actual reply text is passed to the browser or operating system speech engine. It may use a service outside this app and is not guaranteed offline. Use Stop voice to cancel current speech.</span></li>
+        <li><strong>Screen context</strong><span>Preview remains in this browser. Only a separate Analyze action sends one bounded JPEG still frame to local Ollama. Hide private content first; model-specific processing or storage behavior may vary.</span></li>
+        <li><strong>Not implemented</strong><span>Email, messaging, calls, accounts, shell commands, files, browser automation, trades, location, and device control.</span></li>
+      </ul>
+      <div class="dialog-actions"><button class="primary-button" type="button" data-close-dialog>Understood</button></div>
+    </dialog>
+  </body>
+</html>

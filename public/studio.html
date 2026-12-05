@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070811">
+    <meta name="description" content="ORION Studio — local 3D, sound, image, motion, and opt-in speech tools.">
+    <title>ORION Studio — Local creator tools</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/studio.css">
+    <script type="module" src="/studio.js"></script>
+  </head>
+  <body class="studio-page">
+    <div class="studio-shell">
+      <header class="studio-topbar">
+        <a class="brand" href="/" aria-label="Return to ORION assistant">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span><strong>ORION</strong><small>PERSONAL SYSTEM</small></span>
+        </a>
+        <div class="studio-topbar-label"><span class="status-dot"></span> LOCAL CREATOR STUDIO</div>
+        <a class="studio-back-link" href="/">← <span>Back to assistant</span></a>
+      </header>
+
+      <main>
+        <section class="studio-intro" aria-labelledby="studio-title">
+          <div>
+            <p class="eyebrow"><span class="intro-rule"></span> ORION / CREATIVE SYSTEMS</p>
+            <h1 id="studio-title">Make something <span>here.</span></h1>
+            <p class="studio-lede">A small set of real, local-first instruments. Your images and microphone audio stay in this browser; no AI media generation is represented here.</p>
+          </div>
+          <div class="studio-local-mark" aria-label="Processing stays in this browser">
+            <span class="local-ring" aria-hidden="true"></span>
+            <span><strong>IN-BROWSER</strong><small>NO MEDIA UPLOADS</small></span>
+          </div>
+        </section>
+
+        <section class="studio-tools" aria-label="Creative tools">
+          <section class="tool-section spatial-tool" aria-labelledby="spatial-title">
+            <header class="tool-heading">
+              <div>
+                <p class="tool-kicker"><span>01</span> SPATIAL / PLAY</p>
+                <h2 id="spatial-title">Signal core</h2>
+                <p>Rotate the live Three.js scene, or switch to a small keyboard-and-touch game.</p>
+              </div>
+              <span class="tool-orbit-mark" aria-hidden="true">◎</span>
+            </header>
+            <div class="spatial-console">
+              <div class="stage-toolbar">
+                <div class="mode-switch" role="group" aria-label="Choose spatial tool">
+                  <button class="mode-button is-active" id="scene-mode" type="button" aria-pressed="true">3D scene</button>
+                  <button class="mode-button" id="game-mode" type="button" aria-pressed="false">Orbital run</button>
+                </div>
+                <span id="scene-status" class="tool-status" role="status" aria-live="polite">Starting local 3D scene…</span>
+              </div>
+              <div id="scene-stage" class="scene-stage" aria-label="Interactive Three.js signal core scene"></div>
+              <div id="game-stage" class="game-stage" hidden>
+                <canvas id="game-canvas" width="800" height="420" aria-label="Orbital run game. Move the ship to collect cyan sparks and avoid coral hazards."></canvas>
+                <div class="game-hud"><span>SPARKS <strong id="game-score">0</strong> / 6</span><span id="game-time">30 SEC</span></div>
+                <div class="touch-controls" aria-label="Touch movement controls">
+                  <button type="button" data-move="up" aria-label="Move up">↑</button>
+                  <button type="button" data-move="left" aria-label="Move left">←</button>
+                  <button type="button" data-move="down" aria-label="Move down">↓</button>
+                  <button type="button" data-move="right" aria-label="Move right">→</button>
+                </div>
+              </div>
+              <div class="spatial-controls">
+                <div id="scene-controls" class="scene-controls">
+                  <label for="core-energy">Core energy <output id="energy-value" for="core-energy">62%</output></label>
+                  <input id="core-energy" type="range" min="15" max="100" value="62">
+                  <span class="drag-hint">DRAG TO ORBIT <span aria-hidden="true">·</span> TRACKPAD OR POINTER</span>
+                </div>
+                <div id="game-controls" class="game-controls" hidden>
+                  <p id="game-instructions">Steer with WASD, arrow keys, or the on-screen pad. Gather six sparks before time runs out.</p>
+                  <button id="game-start" class="action-button mint-action" type="button">Start run</button>
+                </div>
+              </div>
+            </div>
+            <p id="scene-help" class="tool-footnote">Interactive 3D and game rendering run locally on this device. WebGL support is required for the Three.js scene; the game uses a separate 2D canvas.</p>
+          </section>
+
+          <section class="tool-section sound-tool" aria-labelledby="sound-title">
+            <header class="tool-heading">
+              <div>
+                <p class="tool-kicker"><span>02</span> SOUND / SYNTHESIS</p>
+                <h2 id="sound-title">Procedural score</h2>
+                <p>Build a repeating, browser-generated sequence from oscillators. Start and stop are always yours.</p>
+              </div>
+              <span class="sound-mark" aria-hidden="true">∿</span>
+            </header>
+            <div class="sound-console">
+              <div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="sound-controls">
+                <div class="sound-actions">
+                  <button id="music-start" class="action-button violet-action" type="button">Start music</button>
+                  <button id="music-stop" class="action-button quiet-action" type="button">Stop</button>
+                </div>
+                <label for="music-volume">Output level <output id="volume-value" for="music-volume">32%</output></label>
+                <input id="music-volume" type="range" min="0" max="70" value="32">
+              </div>
+              <p id="music-status" class="tool-status" role="status" aria-live="polite">Stopped · nothing is playing.</p>
+            </div>
+            <p class="tool-footnote">Web Audio is created only after you press Start music. Sound is synthesized in this browser; it is not an AI music service.</p>
+          </section>
+
+          <section class="tool-section image-tool" aria-labelledby="image-title">
+            <header class="tool-heading">
+              <div>
+                <p class="tool-kicker"><span>03</span> IMAGE / DARKROOM</p>
+                <h2 id="image-title">Local image edit</h2>
+                <p>Choose an image from this device, tune its light and contrast, then save a PNG.</p>
+              </div>
+              <span class="image-mark" aria-hidden="true">▧</span>
+            </header>
+            <div class="image-console">
+              <div class="image-preview">
+                <canvas id="image-canvas" width="720" height="450" aria-label="Edited image preview" hidden></canvas>
+                <div id="image-empty" class="image-empty"><span aria-hidden="true">＋</span><strong>Choose a local image</strong><small>Nothing is uploaded or saved by ORION.</small></div>
+              </div>
+              <div class="image-controls">
+                <label class="file-pick" for="image-file">Choose image <span>LOCAL FILE</span></label>
+                <input id="image-file" class="sr-only" type="file" accept="image/*" aria-describedby="image-status">
+                <label for="image-brightness">Brightness <output id="brightness-value" for="image-brightness">100%</output></label>
+                <input id="image-brightness" type="range" min="50" max="150" value="100" disabled>
+                <label for="image-contrast">Contrast <output id="contrast-value" for="image-contrast">100%</output></label>
+                <input id="image-contrast" type="range" min="50" max="150" value="100" disabled>
+                <div class="image-actions">
+                  <button id="image-reset" class="action-button quiet-action" type="button">Reset</button>
+                  <button id="image-download" class="action-button coral-action" type="button">Prepare PNG</button>
+                </div>
+                <a id="image-download-link" class="download-link image-download-link" hidden>Download edited PNG <span aria-hidden="true">↓</span></a>
+                <p id="image-status" class="tool-status" role="status" aria-live="polite">Choose a file to begin. Files stay on this device.</p>
+              </div>
+            </div>
+            <p class="tool-footnote">The selected image is decoded into a canvas in this tab only. Unsupported or very large image files receive a clear error.</p>
+          </section>
+
+          <section class="tool-section motion-tool" aria-labelledby="motion-title">
+            <header class="tool-heading">
+              <div>
+                <p class="tool-kicker"><span>04</span> MOTION / EXPORT</p>
+                <h2 id="motion-title">Motion graphics</h2>
+                <p>Animate your chosen image or a line of text, then explicitly render a local video.</p>
+              </div>
+              <span class="motion-mark" aria-hidden="true">▶</span>
+            </header>
+            <div class="motion-console">
+              <div class="motion-preview">
+                <canvas id="motion-canvas" width="960" height="540" aria-label="Local motion graphics preview"></canvas>
+                <span class="motion-preview-label">LOCAL PREVIEW · 16:9</span>
+              </div>
+              <div class="motion-controls">
+                <div class="motion-fields">
+                  <label for="motion-source">Source</label>
+                  <select id="motion-source">
+                    <option value="text">Text motion</option>
+                    <option value="image">Selected image</option>
+                  </select>
+                </div>
+                <label for="motion-text">Text <span>UP TO 100 CHARACTERS</span></label>
+                <input id="motion-text" type="text" maxlength="100" value="A thought in motion">
+                <p id="motion-support" class="support-note" role="status" aria-live="polite"></p>
+                <div class="motion-actions">
+                  <button id="motion-render" class="action-button coral-action" type="button">Render video</button>
+                  <button id="motion-cancel" class="action-button quiet-action" type="button" hidden>Stop render</button>
+                </div>
+                <p id="motion-status" class="tool-status" role="status" aria-live="polite">Preview is local. Render creates a short WebM if MediaRecorder is supported.</p>
+                <a id="motion-download" class="download-link" hidden>Download rendered video <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+            <p class="tool-footnote">This is local canvas-based motion graphics, not AI-generated video. Export requires browser canvas capture and MediaRecorder support.</p>
+          </section>
+
+          <section class="tool-section speech-tool" aria-labelledby="transcription-title">
+            <header class="tool-heading">
+              <div>
+                <p class="tool-kicker"><span>05</span> SPEECH / OPT-IN</p>
+                <h2 id="transcription-title">Speech transcription</h2>
+                <p>Start microphone recognition only when you choose. Read and edit the captured words before use.</p>
+              </div>
+              <span class="speech-mark" aria-hidden="true">◉</span>
+            </header>
+            <div class="speech-console">
+              <div class="speech-consent">
+                <button id="speech-recognition-toggle" class="action-button mint-action" type="button">Start microphone</button>
+                <p id="speech-status" class="tool-status" role="status" aria-live="polite"></p>
+              </div>
+              <label for="transcript-review">Review captured words <span>NOT SAVED · NOT SENT</span></label>
+              <textarea id="transcript-review" rows="3" maxlength="4000" placeholder="Captured words appear here for review. Nothing is submitted automatically."></textarea>
+              <button id="transcript-use" class="action-button quiet-button" type="button">Open assistant with reviewed text</button>
+            </div>
+            <p class="tool-footnote">SpeechRecognition support and processing vary by browser. Some implementations use a browser-provided service; ORION does not promise transcription is offline. Transcript text stays only in this page until you explicitly open the assistant with it.</p>
+          </section>
+
+          <section class="tool-section maps-tool" aria-labelledby="maps-title">
+            <header class="tool-heading">
+              <div>
+                <p class="tool-kicker"><span>06</span> MAPS / ONLINE</p>
+                <h2 id="maps-title">Explore a place</h2>
+                <p>Search Google Maps by a place name or address you enter. ORION does not access your device location.</p>
+              </div>
+              <span class="maps-mark" aria-hidden="true">⌖</span>
+            </header>
+            <div class="maps-console">
+              <form id="maps-form" class="maps-search">
+                <label for="maps-query">Place or address</label>
+                <div class="maps-search-row">
+                  <input id="maps-query" type="search" maxlength="200" required autocomplete="off" placeholder="For example, Seattle Art Museum">
+                  <button id="maps-submit" class="action-button mint-action" type="submit" disabled>Search map</button>
+                </div>
+              </form>
+              <p id="maps-status" class="tool-status" role="status" aria-live="polite">Checking local Google Maps configuration…</p>
+              <div id="maps-frame-wrap" class="maps-frame-wrap" hidden>
+                <iframe id="maps-frame" title="Google Maps search results" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
+            </div>
+            <p class="tool-footnote">Your typed search is sent to Google Maps when you submit. The browser key is public by design: restrict it to the Maps Embed API and these local origins: <code id="maps-loopback-referrer">http://127.0.0.1:4173/*</code> and <code id="maps-localhost-referrer">http://localhost:4173/*</code>. ORION does not request GPS or save searches.</p>
+          </section>
+        </section>
+      </main>
+
+      <footer class="studio-footer"><span>ORION / STUDIO</span><span>LOCAL MEDIA · USER-CONTROLLED</span><a href="/">RETURN TO ASSISTANT →</a></footer>
+    </div>
+  </body>
+</html>

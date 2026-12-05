@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="orion-mark" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a797ff"/>
+      <stop offset="1" stop-color="#75def3"/>
+    </linearGradient>
+    <radialGradient id="orion-glow">
+      <stop stop-color="#a797ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#080b14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" fill="#080b14" stroke="#282e49" stroke-width="2"/>
+  <circle cx="32" cy="32" r="25" fill="url(#orion-glow)"/>
+  <path d="M32 10 54 32 32 54 10 32 32 10Z" fill="none" stroke="url(#orion-mark)" stroke-width="2"/>
+  <path d="M23 32h18M32 23v18" stroke="#c1b6ff" stroke-width="2" stroke-linecap="square"/>
+</svg>
